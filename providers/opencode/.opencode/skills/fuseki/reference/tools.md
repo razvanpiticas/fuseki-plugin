@@ -62,6 +62,8 @@ permission and not the product one.
 | `get_routine` | No | `project-management:projects.read` |
 | `get_change_set` | No | `project-management:workitems.read` |
 | `list_change_sets` | No | `project-management:workitems.read` |
+| `search_articles` | No | none — it reads Kyiaku's Articles service |
+| `read_article` | No | none — it reads Kyiaku's Articles service |
 
 ## Writes
 
