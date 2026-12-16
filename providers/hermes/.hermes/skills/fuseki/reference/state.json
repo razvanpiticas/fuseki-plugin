@@ -4,6 +4,7 @@
   "docsRoot": "",
   "productVision": { "path": "", "definitionVersion": null, "savedToServerAtUtc": "" },
   "codingStandards": { "path": "", "definitionVersion": null },
+  "mocks": { "root": "", "sets": {} },
   "wiki": {
     "systemWide": { "architecture": "", "structure": "", "testing": "", "decisions": [], "otherDocs": [] },
     "subsystems": {}

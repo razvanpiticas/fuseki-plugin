@@ -62,6 +62,7 @@ const RECORDED_PATH_KEYS = Object.freeze([
   "docsRoot",
   "productVision.path",
   "codingStandards.path",
+  "mocks.root",
   "wiki.systemWide.architecture",
   "wiki.systemWide.structure",
   "wiki.systemWide.testing",
@@ -75,6 +76,9 @@ const RECORDED_PATH_KEYS = Object.freeze([
 /** The open map whose entries record paths, and the keys of an entry that do. */
 const SUBSYSTEMS_KEY = "wiki.subsystems"
 const SUBSYSTEM_PATH_KEYS = Object.freeze(Object.keys(OPEN_MAP_ENTRY_SHAPES[SUBSYSTEMS_KEY]))
+
+/** The open map of mocks: an entry whose folder is gone is the record of nothing, so it goes whole. */
+const MOCK_SETS_KEY = "mocks.sets"
 
 /** The keys found filled in the env file: a fact about the file, so it goes when the file does. */
 const ENV_KEYS_PRESENT_KEY = "uiTesting.envKeysPresent"
@@ -183,7 +187,8 @@ export const setState = ({ repositoryDirectory, bundledDirectory }, keyPath, jso
 }
 
 /**
- * Clears every recorded path whose file or directory is gone, and says what it cleared.
+ * Clears every recorded path whose file or directory is gone, and every mock whose folder is gone,
+ * and says what it cleared.
  *
  * The files on disk win over the state: a path is the record of a file a skill wrote, and a record of
  * a file nobody can open is a wrong answer waiting to be read.
@@ -198,6 +203,14 @@ export const reconcileState = ({ repositoryDirectory, bundledDirectory }) => {
   const subsystems = valueAt(document, splitKeyPath(SUBSYSTEMS_KEY)).value
   for (const name of Object.keys(subsystems)) {
     for (const key of SUBSYSTEM_PATH_KEYS) clearGonePaths(document, [...splitKeyPath(SUBSYSTEMS_KEY), name, key], repositoryDirectory, cleared)
+  }
+
+  const mockSets = valueAt(document, splitKeyPath(MOCK_SETS_KEY)).value
+  for (const [name, set] of Object.entries(mockSets)) {
+    if (set.path === "" || existsSync(resolve(repositoryDirectory, set.path))) continue
+
+    delete mockSets[name]
+    cleared.push(`${MOCK_SETS_KEY}.${name} (${set.path} is gone)`)
   }
 
   if (document.uiTesting.envFile === "" && document.uiTesting.envKeysPresent.length > 0) {

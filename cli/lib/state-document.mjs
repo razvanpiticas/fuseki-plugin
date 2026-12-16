@@ -69,7 +69,11 @@ const JSON_INDENT = 2
 export const OPEN_MAP_ENTRY_SHAPES = Object.freeze({
   "wiki.subsystems": Object.freeze({ root: "", architecture: "", structure: "", systems: [], crossCutting: [], guides: [], patterns: [], walkthroughs: [], decisions: [] }),
   routines: Object.freeze({ name: "", installedAtUtc: "", harness: "", entry: "" }),
+  "mocks.sets": Object.freeze({ path: "", model: "", status: "", items: [], definitionVersion: null }),
 })
+
+/** What an open map's entry name reads as in `NULLABLE_KEY_TYPES`, whatever name a skill chose for it. */
+const OPEN_MAP_ENTRY_WILDCARD = "*"
 
 /**
  * Lists whose items are objects rather than strings, with the shape every item takes. The template
@@ -79,10 +83,14 @@ export const LIST_ENTRY_SHAPES = Object.freeze({
   "activity.recent": Object.freeze({ atUtc: "", skill: "", item: "", note: "" }),
 })
 
-/** Keys the template holds as null — not asked or not written yet — and the type each takes once it is. */
+/**
+ * Keys the template holds as null — not asked or not written yet — and the type each takes once it is.
+ * A key inside an open map's entry names the entry `*`, since the entry's own name is a skill's choice.
+ */
 export const NULLABLE_KEY_TYPES = Object.freeze({
   "productVision.definitionVersion": "number",
   "codingStandards.definitionVersion": "number",
+  "mocks.sets.*.definitionVersion": "number",
   "uiTesting.requiresSignIn": "boolean",
 })
 
@@ -317,7 +325,7 @@ export const requireConformance = (shape, value, keyPath) => {
   const label = keyPath === "" ? STATE_FILE_LABEL : keyPath
 
   if (shape === null) {
-    const type = NULLABLE_KEY_TYPES[keyPath]
+    const type = nullableTypeOf(keyPath)
     if (type === undefined) throw new Error(`The template holds ${label} as null and no type is declared for it.`)
     if (value !== null && typeof value !== type) throw new Error(`${label} takes a ${type} or null, and ${describe(value)} was given.`)
 
@@ -401,6 +409,14 @@ export const fillMissingKeys = (shape, document, keyPath = "") => {
 export const isPlainObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value)
 
 const joinKey = (keyPath, key) => (keyPath === "" ? key : `${keyPath}.${key}`)
+
+/** The type `NULLABLE_KEY_TYPES` declares for a key, each open map's entry name read as the wildcard. */
+const nullableTypeOf = (keyPath) => {
+  const segments = keyPath.split(".")
+  const declared = segments.map((segment, index) => (OPEN_MAP_ENTRY_SHAPES[segments.slice(0, index).join(".")] === undefined ? segment : OPEN_MAP_ENTRY_WILDCARD))
+
+  return NULLABLE_KEY_TYPES[declared.join(".")]
+}
 
 const parseDocument = (text, label) => {
   let document

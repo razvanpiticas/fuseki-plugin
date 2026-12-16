@@ -40,6 +40,8 @@ skill's rules: names in, identifiers out, a version for every edit.
    subsystem, in parallel, each handed `docsRoot`, the coding standards' path, the subsystem and the
    story's reference code, and told to return findings with file and line, never a design and never a
    write. Every finding is checked against the code before the solution leans on it.
+   The screen rules are read with `get_skill_definition` and the code `create-mocks`, with the bound
+   project's key; only its `<screen-rules>` block is used.
 4. **The change set.** plan-story's run writes in the change set it handed over. The person's run opens
    its own before the write: `start_change_set` with the project's key and the summary "Architect the
    technical solution of <the story's code>, <moment> UTC" (the moment from

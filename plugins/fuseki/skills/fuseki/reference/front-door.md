@@ -62,6 +62,7 @@ own key. A key another skill owns is read, never set.
 | `project`, `docsRoot`, `plugin` | the front door |
 | `productVision` | `fuseki-plan-product-vision` |
 | `codingStandards` | `fuseki-coding-standards` |
+| `mocks` | `fuseki-create-mocks` |
 | `wiki.systemWide.architecture`, `.structure`, `.testing`, `.otherDocs` | `fuseki-map-system`; `fuseki-map-story` for a document it writes or updates; `fuseki-map-subsystem` sets `.structure` and `.architecture` only while empty, when it adds its row to them |
 | `wiki.systemWide.decisions` | `fuseki-map-system` (the records already there), `fuseki-map-decision` and `fuseki-map-story` (a system-wide decision record each writes) |
 | `wiki.subsystems.<name>` | `fuseki-map-subsystem` (the whole entry); each one-document map skill its own list, creating the entry when the subsystem is not mapped and the person declined mapping it first; `fuseki-map-story` the keys of the documents it writes or updates |
@@ -86,7 +87,7 @@ only which of its keys are filled.
 
 ## The menu
 
-Twenty-two lines, grouped the way a person meets the work. Each line names the skill it goes to; the
+Twenty-three lines, grouped the way a person meets the work. Each line names the skill it goes to; the
 build refuses a line whose skill directory does not exist unless the line says so, and refuses a line
 whose words the named skill's own description does not use. A skill not yet in this version carries
 the suffix; picking it answers "That part of Fuseki is not installed yet; the plugin update will
@@ -98,27 +99,28 @@ Plan
  1. Plan the product vision           — /fuseki:fuseki-plan-product-vision
  2. Plan an epic                      — /fuseki:fuseki-plan-epic
  3. Plan a feature                    — /fuseki:fuseki-plan-feature
- 4. Plan a story                      — /fuseki:fuseki-plan-story
- 5. Architect a technical solution    — /fuseki:fuseki-architect-technical-solution
+ 4. Create mocks                      — /fuseki:fuseki-create-mocks
+ 5. Plan a story                      — /fuseki:fuseki-plan-story
+ 6. Architect a technical solution    — /fuseki:fuseki-architect-technical-solution
 Map the code
- 6. Map the system                    — /fuseki:fuseki-map-system
- 7. Map a subsystem                   — /fuseki:fuseki-map-subsystem
- 8. Map a story                       — /fuseki:fuseki-map-story
- 9. Write a system document           — /fuseki:fuseki-map-sys-doc
-10. Write a guide                     — /fuseki:fuseki-map-guide
-11. Write a pattern                   — /fuseki:fuseki-map-pattern
-12. Write a cross-cutting document    — /fuseki:fuseki-map-cross-cutting
-13. Write a walkthrough               — /fuseki:fuseki-map-walkthrough
-14. Write a decision record           — /fuseki:fuseki-map-decision
-15. Write the coding standards        — /fuseki:fuseki-coding-standards
+ 7. Map the system                    — /fuseki:fuseki-map-system
+ 8. Map a subsystem                   — /fuseki:fuseki-map-subsystem
+ 9. Map a story                       — /fuseki:fuseki-map-story
+10. Write a system document           — /fuseki:fuseki-map-sys-doc
+11. Write a guide                     — /fuseki:fuseki-map-guide
+12. Write a pattern                   — /fuseki:fuseki-map-pattern
+13. Write a cross-cutting document    — /fuseki:fuseki-map-cross-cutting
+14. Write a walkthrough               — /fuseki:fuseki-map-walkthrough
+15. Write a decision record           — /fuseki:fuseki-map-decision
+16. Write the coding standards        — /fuseki:fuseki-coding-standards
 Work and keep it in shape
-16. Search the work                   — /fuseki:fuseki-search
-17. Type the links                    — /fuseki:fuseki-linker
-18. Distil the insights               — /fuseki:fuseki-distiller
-19. Routines: switch on, run now      — /fuseki:fuseki-routines
-20. Set up GitHub                     — /fuseki:fuseki
-21. Set up browser testing            — /fuseki:fuseki
-22. Update the plugin                 — /fuseki:fuseki-update
+17. Search the work                   — /fuseki:fuseki-search
+18. Type the links                    — /fuseki:fuseki-linker
+19. Distil the insights               — /fuseki:fuseki-distiller
+20. Routines: switch on, run now      — /fuseki:fuseki-routines
+21. Set up GitHub                     — /fuseki:fuseki
+22. Set up browser testing            — /fuseki:fuseki
+23. Update the plugin                 — /fuseki:fuseki-update
 Or just say what you want read or written in Fuseki.
 ```
 
