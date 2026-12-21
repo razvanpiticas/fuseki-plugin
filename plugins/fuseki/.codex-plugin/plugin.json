@@ -1,11 +1,12 @@
 {
   "name": "fuseki",
-  "version": "0.7.0+fa1228469212",
+  "version": "0.7.0+617490764cea",
   "description": "Drives the Fuseki MCP server — project data, tenant-scoped, under the caller's own permissions.",
   "author": {
     "name": "Fuseki"
   },
   "skills": "./skills-codex/",
+  "mcpServers": "./codex-mcp.json",
   "interface": {
     "displayName": "Fuseki",
     "shortDescription": "Project data from the Fuseki MCP server.",

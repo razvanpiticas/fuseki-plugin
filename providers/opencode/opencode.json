@@ -3,7 +3,10 @@
     "fuseki": {
       "type": "remote",
       "url": "https://mcp.fuseki.dev/mcp",
-      "enabled": true
+      "enabled": true,
+      "headers": {
+        "X-Fuseki-Skills": "plugin"
+      }
     }
   }
 }

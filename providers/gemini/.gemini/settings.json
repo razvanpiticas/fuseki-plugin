@@ -1,7 +1,10 @@
 {
   "mcpServers": {
     "fuseki": {
-      "httpUrl": "https://mcp.fuseki.dev/mcp"
+      "httpUrl": "https://mcp.fuseki.dev/mcp",
+      "headers": {
+        "X-Fuseki-Skills": "plugin"
+      }
     }
   }
 }

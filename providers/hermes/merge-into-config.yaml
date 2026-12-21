@@ -2,3 +2,6 @@ mcp_servers:
   fuseki:
     url: https://mcp.fuseki.dev/mcp
     transport: streamable-http
+    auth: oauth
+    headers:
+      X-Fuseki-Skills: plugin

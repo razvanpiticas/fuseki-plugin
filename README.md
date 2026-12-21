@@ -1,6 +1,6 @@
 # Fuseki agent plugin
 
-Connects your coding agent to the Fuseki MCP server at `https://mcp.fuseki.dev` — project
+Connects your coding agent to the Fuseki MCP server at `https://mcp.fuseki.dev/mcp` — project
 data, tenant-scoped, under your own permissions rather than a service account's.
 
 **This repository is generated.** Every file in it is build output from the Fuseki monorepo. Edits
@@ -32,7 +32,8 @@ It detects which of those harnesses you have, writes the skill and the server de
 prints anything it will not write for you.
 
 Any other MCP client: add `https://mcp.fuseki.dev/mcp` and set the OAuth client id to
-`fuseki-agent-client`.
+`fuseki-agent-client`. The server serves Fuseki's skills itself to a client that loads skills
+from MCP servers, all but the two that need this plugin: routines and the plugin update.
 
 ## After installing
 
@@ -44,4 +45,4 @@ Access is granted on Fuseki's own roles screen, per tenant: `mcp:tools.read` and
 Reads working while writes answer 403 means the write permission has not been granted, or the
 token predates the grant.
 
-Version 0.7.0+fa1228469212.
+Version 0.7.0+617490764cea.

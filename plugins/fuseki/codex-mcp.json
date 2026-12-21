@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "fuseki": {
+      "type": "http",
+      "url": "https://mcp.fuseki.dev/mcp",
+      "http_headers": {
+        "X-Fuseki-Skills": "plugin"
+      },
+      "oauth": {
+        "clientId": "fuseki-agent-client",
+        "callbackPort": 8123
+      }
+    }
+  }
+}

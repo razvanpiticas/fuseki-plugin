@@ -1,6 +1,6 @@
 ---
 name: "fuseki"
-description: "The front door to Fuseki and the connection under every other Fuseki skill. Invoked with nothing, it signs in, binds this repository to a Fuseki project in a committed .fuseki/state.json, checks git, GitHub and browser testing on this machine, offers to plan the product vision, write the system architecture and write the coding standards when one is missing, shows where the project stands — the foundations as a checklist, the epic and feature being worked on, the stories built and left — offers the next step, such as planning the next story, and offers everything the plugin can do. Set up GitHub or set up browser testing again through it. Use when the person types the Fuseki command alone, asks what Fuseki can do or where the project stands, wants this repository bound to a project, when sign-in or a connection is failing, when a Fuseki tool refuses a call and the refusal needs reading, or when somebody asks what access they have. For reading or writing a project's work, load the fuseki-work skill, which this one hands off to."
+description: "The front door to Fuseki and the connection under every other Fuseki skill. Invoked with nothing, it signs in, binds this repository to a Fuseki project in a committed .fuseki/state.json, checks git, GitHub and browser testing on this machine, offers to plan the product vision, write the system architecture and write the coding standards when one is missing, shows where the project stands — the foundations as a checklist, the epic and feature being worked on, the stories built and left — offers the next step, such as planning the next story, and offers everything the plugin can do. Set up GitHub or set up browser testing again through it. Use when the person types the Fuseki command alone, asks what Fuseki can do or where the project stands, wants this repository bound to a project, when sign-in or a connection is failing, when a Fuseki tool refuses a call and the refusal needs reading, or when somebody asks what access they have. For reading or writing a project's work, load the fuseki-work skill."
 ---
 
 # Fuseki
@@ -203,8 +203,13 @@ before the step runs again.
 The server is declared under `mcpServers` in `.gemini/settings.json` in this project.
 
 Sign-in is OAuth against the Keycloak realm at `keycloak.quantarcane.io`, using the public client
-`fuseki-agent-client` and the loopback callback on port `8123`. Both halves are fixed: a different
-port is a redirect-uri mismatch, not a preference.
+`fuseki-agent-client`. A local client uses the registered loopback port `8123`. Hosted Claude
+connectors use `https://claude.ai/api/mcp/auth_callback`. Keep the full `/mcp` endpoint in the URL.
+
+Show the person what a destructive operation will change and ask before calling it.
+If the client shows a confirmation form, leave the answer to the person. A declined or
+closed form stops the call. If the plan blocks a write, let the person use the billing
+link. Never repeat a refused write unchanged.
 
 **Call `server_info` first when anything is wrong.** It answers without touching any downstream
 service, so it separates "the server is unreachable or I am not signed in" from "the server is fine

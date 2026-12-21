@@ -4,7 +4,10 @@
       "fuseki": {
         "url": "https://mcp.fuseki.dev/mcp",
         "transport": "streamable-http",
-        "auth": "oauth"
+        "auth": "oauth",
+        "headers": {
+          "X-Fuseki-Skills": "plugin"
+        }
       }
     }
   }
