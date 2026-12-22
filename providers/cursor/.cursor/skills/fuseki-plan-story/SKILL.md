@@ -134,8 +134,9 @@ acceptance criteria. Ask its questions in this order; the first "yes" decides, a
 are not asked:
 
 1. **Is there no continuous integration?** `cicd.provider` is `none` or empty. The line reads
-   "No continuous integration is set up, so the story's commit is built and tested by hand, and every
-   test passes." Why: "this repository has no continuous integration".
+   "No continuous integration is set up, so the story's commit is built by hand, and every test it can
+   break passes." Why: "this repository has no continuous integration". The goal execution prompt then
+   leaves out its sentence about the pipeline.
 2. **Is it not GitHub Actions?** `cicd.provider` is anything but `github-actions`. The line reads
    "Continuous integration passes for the story's commit on <provider>, checked by hand.",
    the provider being the one whose file `cicd.workflows` names (`.gitlab-ci.yml`,
