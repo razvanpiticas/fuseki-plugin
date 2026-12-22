@@ -23,24 +23,57 @@ const LINE_PATTERN = /^(?<cron>\S+ \S+ \S+ \S+ \S+)\s+(?<command>.*?)\s*#\s*fuse
 const DIRECTORY_CHANGE = "cd"
 
 /**
+ * The variable the command is started with, set to the installer's own PATH.
+ *
+ * cron runs a line with `/usr/bin:/bin` and nothing else. The harness itself is written by its full
+ * path, but an npm-installed one is a script that starts with `#!/usr/bin/env node`, and `node` lives
+ * wherever the person's PATH says — so the line carries that PATH for the harness to start under.
+ */
+const SEARCH_PATH_VARIABLE = "PATH"
+
+/**
  * How one single quote is written inside a single-quoted shell word: close it, escape the quote,
  * open it again. Written once, because the quoting and the reading back of it have to agree.
  */
 const ESCAPED_SINGLE_QUOTE = "'\\''"
 
-/** The single-quoted project directory, as the source of the pattern that reads one back. */
-const QUOTED_DIRECTORY = "'(?<directory>(?:[^']|'\\\\'')*)'"
+/** A single-quoted word as `quoteForShell` writes it, as the source of the patterns that read one back. */
+const quotedWord = (group) => `'(?<${group}>(?:[^']|'\\\\'')*)'`
+
+/** The exit status and the words `crontab -l` answers a person who has no crontab yet with. */
+const NO_CRONTAB_STATUS = 1
+const NO_CRONTAB_PATTERN = /no crontab for/
+
+/**
+ * Cron turns a bare `%` in the command into a line break and hands the rest to stdin, so every one
+ * is written `\%`, and cron itself takes the backslash off again before `sh` sees the line.
+ */
+const PERCENT = "%"
+const ESCAPED_PERCENT = "\\%"
+
+/**
+ * Reads the crontab through the given `execFileSync`, injected so the one failure that means
+ * "empty" can be told apart from every other failure without running `crontab` in the suite.
+ *
+ * <p>Only the empty case answers `""`. Any other failure is thrown: `add` writes back what it read
+ * plus one line, so a failed read taken for an empty crontab would wipe the person's own lines.</p>
+ *
+ * @param {function} exec `execFileSync`, or a stand-in for it
+ * @returns {function(): string} the crontab's contents
+ */
+export const readCrontabWith = (exec) => () => {
+  try {
+    return exec("crontab", ["-l"], { encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] })
+  } catch (error) {
+    if (error.status === NO_CRONTAB_STATUS && NO_CRONTAB_PATTERN.test(String(error.stderr))) return ""
+
+    throw new Error(`crontab -l failed, so nothing was written: ${error.message}`)
+  }
+}
 
 /** The crontab as the operating system holds it: read it whole, write it whole. */
 export const systemCrontab = Object.freeze({
-  /** An empty crontab is not a failure: `crontab -l` exits 1 with "no crontab for <user>". */
-  read: () => {
-    try {
-      return execFileSync("crontab", ["-l"], { encoding: "utf8" })
-    } catch {
-      return ""
-    }
-  },
+  read: readCrontabWith(execFileSync),
   write: (contents) => {
     execFileSync("crontab", ["-"], { input: contents, encoding: "utf8" })
   },
@@ -50,7 +83,7 @@ export const systemCrontab = Object.freeze({
  * Quotes one argument for `sh`, which is what cron runs a line with.
  *
  * Single quotes, because inside them every character but the single quote itself is literal — and
- * the prompt carries double quotes around the routine and the project.
+ * the prompt carries double quotes around the routine, the project and the computer.
  *
  * @param {string} text the argument as it should reach the program
  * @returns {string} the argument as it is written on the line
@@ -58,30 +91,31 @@ export const systemCrontab = Object.freeze({
 export const quoteForShell = (text) => `'${text.replaceAll("'", ESCAPED_SINGLE_QUOTE)}'`
 
 /**
- * Appends one marked line, and refuses when this routine already has one.
+ * Writes one marked line, in the place of the one this routine may already have. The crontab is
+ * written once, so there is no moment with neither.
  *
  * @param {object} options
  * @param {string} options.routineId the routine the entry belongs to
  * @param {object} options.cronLine as `parseCronLine` returned it; cron reads the five fields as written
  * @param {string} options.projectDirectory where the harness is started
- * @param {string} options.command the harness command, already quoted for `sh`
+ * @param {string} options.command the harness command, already quoted for `sh`, its program by full path
+ * @param {string} options.searchPath the installer's PATH, which the command is started with
  * @param {{read: function, write: function}} [options.crontab] the crontab to write into
  * @returns {{routineId: string, cronLine: string, projectDirectory: string, command: string, installedAs: string}}
  */
-export const addCronEntry = ({ routineId, cronLine, projectDirectory, command, crontab = systemCrontab }) => {
+export const addCronEntry = ({ routineId, cronLine, projectDirectory, command, searchPath, crontab = systemCrontab }) => {
   requireRoutineId(routineId)
   if (!cronLine) throw new Error("A crontab entry needs the routine's cron line.")
   if (!projectDirectory) throw new Error("A crontab entry needs the project directory.")
   if (!command) throw new Error("A crontab entry needs the command to run.")
+  if (!searchPath) throw new Error("A crontab entry needs the PATH the harness is started with, because cron's own carries none of the places a harness is installed.")
 
-  const contents = crontab.read()
-  if (parseEntries(contents).some((entry) => entry.routineId === routineId)) {
-    throw new Error(`This machine already carries a crontab entry for routine ${routineId}. Remove it first: fuseki schedule remove --routine ${routineId}.`)
-  }
+  const wrapped = `${DIRECTORY_CHANGE} ${quoteForShell(projectDirectory)} && ${SEARCH_PATH_VARIABLE}=${quoteForShell(searchPath)} ${command}`
+  const line = `${cronLine.raw} ${wrapped.replaceAll(PERCENT, ESCAPED_PERCENT)} ${MARKER}${routineId}`
 
-  const line = `${cronLine.raw} ${DIRECTORY_CHANGE} ${quoteForShell(projectDirectory)} && ${command} ${MARKER}${routineId}`
+  const others = linesOf(crontab.read()).filter((other) => markerOf(other) !== routineId)
 
-  crontab.write(`${contents.replace(/\n*$/, "")}\n${line}\n`.replace(/^\n+/, ""))
+  crontab.write(`${others.join("\n").replace(/\n*$/, "")}\n${line}\n`.replace(/^\n+/, ""))
 
   return { routineId, cronLine: cronLine.raw, projectDirectory, command, installedAs: line }
 }
@@ -97,8 +131,7 @@ export const addCronEntry = ({ routineId, cronLine, projectDirectory, command, c
 export const removeCronEntry = ({ routineId, crontab = systemCrontab }) => {
   requireRoutineId(routineId)
 
-  const contents = crontab.read()
-  const lines = contents.length === 0 ? [] : contents.replace(/\n$/, "").split("\n")
+  const lines = linesOf(crontab.read())
   const removed = lines.filter((line) => markerOf(line) === routineId)
 
   if (removed.length === 0) return { removed: [] }
@@ -116,6 +149,8 @@ export const removeCronEntry = ({ routineId, crontab = systemCrontab }) => {
  */
 export const listCronEntries = ({ crontab = systemCrontab } = {}) => parseEntries(crontab.read())
 
+const linesOf = (contents) => (contents.length === 0 ? [] : contents.replace(/\n$/, "").split("\n"))
+
 const parseEntries = (contents) => {
   if (contents.length === 0) return []
 
@@ -123,19 +158,26 @@ const parseEntries = (contents) => {
     .split("\n")
     .map((line) => LINE_PATTERN.exec(line))
     .filter((match) => match !== null)
-    .map((match) => ({
-      routineId: match.groups.routineId,
-      cronLine: match.groups.cron,
-      projectDirectory: readDirectory(match.groups.command),
-      command: readCommand(match.groups.command),
-      installedAs: match[0],
-    }))
+    .map((match) => {
+      const wrapped = match.groups.command.replaceAll(ESCAPED_PERCENT, PERCENT)
+
+      return {
+        routineId: match.groups.routineId,
+        cronLine: match.groups.cron,
+        projectDirectory: readDirectory(wrapped),
+        command: readCommand(wrapped),
+        installedAs: match[0],
+      }
+    })
 }
 
-/** The directory change a marked line opens with, before the command it runs. */
-const WRAPPER_PATTERN = new RegExp(`^${DIRECTORY_CHANGE}\\s+${QUOTED_DIRECTORY}\\s+&&\\s+`)
+/**
+ * The directory change and the PATH a marked line opens with, before the command it runs. A line an
+ * earlier version of this command wrote carries no PATH, and is read, listed and removed all the same.
+ */
+const WRAPPER_PATTERN = new RegExp(`^${DIRECTORY_CHANGE}\\s+${quotedWord("directory")}\\s+&&\\s+(?:${SEARCH_PATH_VARIABLE}=${quotedWord("searchPath")}\\s+)?`)
 
-/** The directory out of `cd '<dir>' && <command>`, unquoted. */
+/** The directory out of `cd '<dir>' && PATH='<path>' <command>`, unquoted. */
 const readDirectory = (wrapped) => {
   const match = WRAPPER_PATTERN.exec(wrapped)
   if (match === null) return ""
@@ -143,7 +185,7 @@ const readDirectory = (wrapped) => {
   return match.groups.directory.replaceAll(ESCAPED_SINGLE_QUOTE, "'")
 }
 
-/** What the line actually runs, with the directory change taken off the front. */
+/** What the line actually runs, with the directory change and the PATH taken off the front. */
 const readCommand = (wrapped) => wrapped.replace(WRAPPER_PATTERN, "")
 
 const markerOf = (line) => {

@@ -84,8 +84,8 @@ A run that writes more than once opens a change set first, and every call in it 
 belongs to:
 
 - `start_change_set(summary, projectKey)` opens it. Name the project it works on, so the runs screen
-  lists the run under that project; `routineId` only when a routine's schedule fired the run — a
-  person asking is not a routine. It answers an id: pass it as `changeSetId` on every write in the run.
+  lists the run under that project; `routineId` only for a routine's run, which `fuseki-run-routine`
+  opens. It answers an id: pass it as `changeSetId` on every write in the run.
   The summary names the run and the moment it opens, taken with `date -u "+%Y-%m-%d %H:%M:%S"`:
   the same summary on the same project within thirty days is read as the same request and answers
   the change set that request opened, even a finished one. A write refused because its change set is

@@ -117,10 +117,11 @@ Work and keep it in shape
 17. Search the work                   — /fuseki:fuseki-search
 18. Type the links                    — /fuseki:fuseki-linker
 19. Distil the insights               — /fuseki:fuseki-distiller
-20. Routines: switch on, run now      — /fuseki:fuseki-routines
-21. Set up GitHub                     — /fuseki:fuseki
-22. Set up browser testing            — /fuseki:fuseki
-23. Update the plugin                 — /fuseki:fuseki-update
+20. Run a routine now                 — /fuseki:fuseki-run-routine
+21. Routines: switch on, reschedule   — /fuseki:fuseki-routines
+22. Set up GitHub                     — /fuseki:fuseki
+23. Set up browser testing            — /fuseki:fuseki
+24. Update the plugin                 — /fuseki:fuseki-update
 Or just say what you want read or written in Fuseki.
 ```
 

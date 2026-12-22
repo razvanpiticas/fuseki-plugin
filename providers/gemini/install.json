@@ -22,6 +22,7 @@
     ".gemini/skills/fuseki-plan-product-vision",
     ".gemini/skills/fuseki-plan-story",
     ".gemini/skills/fuseki-routines",
+    ".gemini/skills/fuseki-run-routine",
     ".gemini/skills/fuseki-search",
     ".gemini/skills/fuseki-update",
     ".gemini/skills/fuseki-work"

@@ -40,7 +40,8 @@ and this machine's .fuseki/local.json, and schedules a project's routines.
   fuseki env init                      write .fuseki/.env with blank keys, never over an existing one
   fuseki env check                     name the keys filled in .fuseki/.env, never their values
 
-  fuseki schedule add --harness <${Object.keys(HARNESSES).join("|")}> --routine <id> --name "<name>" \\
+  fuseki schedule computer             print this computer's identifier and name
+  fuseki schedule add --harness <${Object.keys(HARNESSES).join("|")}> --routine <id> --computer <id> --name "<name>" \\
       --cron "<m h dom mon dow>" --zone "<IANA zone>" --project-dir "<path>" --prompt "<text>"
   fuseki schedule remove --routine <id>
   fuseki schedule list [--project-dir "<path>"]

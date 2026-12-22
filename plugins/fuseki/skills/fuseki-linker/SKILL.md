@@ -1,6 +1,6 @@
 ---
 name: "fuseki-linker"
-description: "Type the links in Fuseki — gives every untyped link the embedder drew between work items that read alike its meaning, the word that fits (blocks, duplicates, causes, relates to or the organisation's own), its direction and, for a word with a size, how much. Use it before completing a change set that wrote work items, when fuseki-routines hands it the Weekly linker's run, and whenever a person says \"type the links\", asks what the related links mean, or wants the project's inferred links given words. Handed a change set, it works inside it and never completes it. It reports possible duplicates instead of typing them, and it never confirms or rejects a link and never merges two items: those are a person's, on the links screen. \"Run the Weekly linker\", now or on its schedule, is the routine's run: fuseki-routines opens it first."
+description: "Type the links in Fuseki — gives every untyped link the embedder drew between work items that read alike its meaning, the word that fits (blocks, duplicates, causes, relates to or the organisation's own), its direction and, for a word with a size, how much. Use it before completing a change set that wrote work items, when fuseki-run-routine hands it the Weekly linker's run, and whenever a person says \"type the links\", asks what the related links mean, or wants the project's inferred links given words. Handed a change set, it works inside it and never completes it. It reports possible duplicates instead of typing them, and it never confirms or rejects a link and never merges two items: those are a person's, on the links screen. \"Run the Weekly linker\", now or on its schedule, is the routine's run: fuseki-run-routine opens it first."
 argument-hint: "<project key> [change set id]"
 allowed-tools: "Bash(node \"${CLAUDE_PLUGIN_ROOT}/cli/bin/fuseki.mjs\" *), mcp__plugin_fuseki_fuseki__list_untyped_links, mcp__plugin_fuseki_fuseki__type_link, mcp__plugin_fuseki_fuseki__get_work_item, mcp__plugin_fuseki_fuseki__start_change_set, mcp__plugin_fuseki_fuseki__observe_change_set, mcp__plugin_fuseki_fuseki__complete_change_set, mcp__plugin_fuseki_fuseki__get_change_set, mcp__plugin_fuseki_fuseki__get_project, mcp__plugin_fuseki_fuseki__list_projects, mcp__plugin_fuseki_fuseki__list_portfolios"
 ---
@@ -21,19 +21,19 @@ and the run can be taken back whole.
 | Trigger | Who invokes you | The change set | What you list | What you hand back |
 | --- | --- | --- | --- | --- |
 | A change set that wrote work items is about to complete | the skill that opened it, before its `complete_change_set` | the caller's: you open none and complete none | `list_untyped_links(projectKey, changeSetId)` — only the links touching items that run wrote | one line per link, for that skill's report |
-| The Weekly linker routine fired | `fuseki-routines`, inside the change set it opened naming the routine | the routine's: you open none and complete none | `list_untyped_links(projectKey)` — the whole project's queue, page by page | the digest, which `fuseki-routines` completes the change set with |
+| The Weekly linker routine runs | `fuseki-run-routine`, inside the change set it opened naming the routine | the routine's: you open none and complete none | `list_untyped_links(projectKey)` — the whole project's queue, page by page | the digest, which `fuseki-run-routine` completes the change set with |
 | A person asks: "type the links on FUS" | the person | yours: `start_change_set(projectKey, summary)` first, `complete_change_set` last | `list_untyped_links(projectKey)` — the whole project's queue | the digest, as the change set's summary and as your answer |
 
 **A request that names the Weekly linker is the routine's run**, whether a schedule fired it or a
 person asked for it — "run the Weekly linker on FUS now", or the firing prompt. Handed no change
-set, you do not open that run: load the `fuseki-routines` skill and follow its *run now*, before any
+set, you do not open that run: load the `fuseki-run-routine` skill and follow it, before any
 call of yours. It reads the routine, opens the change set naming it, and hands the run back to you;
 then you are in the second row.
 
 **Handed a change set id, you never complete it.** Not when it names the Weekly linker, not when the
-routine's instructions say "report … in the digest", not when no `fuseki-routines` is loaded and
+routine's instructions say "report … in the digest", not when no `fuseki-run-routine` is loaded and
 nobody says who will close it, not when your work is done. The change set is the caller's: the
-skill that opened it, or `fuseki-routines`, which fired the routine, completes it with your lines or
+skill that opened it, or `fuseki-run-routine`, which runs the routine, completes it with your lines or
 your digest. Completing it yourself ends the caller's run under it: whatever the caller writes next
 is refused. So your last call is the last `type_link` or `observe_change_set`; the digest is your
 answer, and the change set stays `Running`. That is the correct end, and your answer says so in one

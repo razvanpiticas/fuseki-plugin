@@ -22,6 +22,7 @@
     ".hermes/skills/fuseki-plan-product-vision",
     ".hermes/skills/fuseki-plan-story",
     ".hermes/skills/fuseki-routines",
+    ".hermes/skills/fuseki-run-routine",
     ".hermes/skills/fuseki-search",
     ".hermes/skills/fuseki-update",
     ".hermes/skills/fuseki-work"

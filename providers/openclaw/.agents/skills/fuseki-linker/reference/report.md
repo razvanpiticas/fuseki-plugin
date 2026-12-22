@@ -21,7 +21,7 @@ not embedded yet." Nothing else is called.
 
 ## Over the whole project — the digest
 
-Written as the change set's summary: by `fuseki-routines` when the Weekly linker fired, by you when a
+Written as the change set's summary: by `fuseki-run-routine` when the Weekly linker ran, by you when a
 person asked. Handed the routine's change set, you write the digest as your answer only and never
 send it with `complete_change_set`: that change set is not yours to close. Counts first, then the lists:
 

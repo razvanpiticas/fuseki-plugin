@@ -72,6 +72,8 @@ permission and not the product one.
 | `start_change_set` | **Yes** | `project-management:workitems.write` |
 | `observe_change_set` | **Yes** | `project-management:workitems.write` |
 | `complete_change_set` | **Yes** | `project-management:workitems.write` |
+| `enable_routine` | **Yes** | `project-management:projects.manage` |
+| `disable_routine` | **Yes** | `project-management:projects.manage` |
 | `revert_change_set` | **Yes, and it takes work away** | `project-management:workitems.delete` |
 | `create_project` | **Yes** | `project-management:projects.manage` |
 | `update_project` | **Yes** | `project-management:projects.manage` |
@@ -152,20 +154,23 @@ phrase is about. Read the resource `fuseki://glossary` once first.
 
 ## Runs and routines
 
-A change set is the run. `start_change_set` opens it, naming the project it works on and, when a
-routine's schedule fired it, the routine (`routineId`, together with `projectKey`).
+A change set is the run. `start_change_set` opens it, naming the project it works on and, when it is a
+routine's run, the routine (`routineId`, together with `projectKey`) and how it came to start
+(`startedAs`): `Session` when a person asked for it here, `Schedule` when an entry on a computer fired
+it. A routine that may not start now is refused with one sentence, which the person is given as it stands.
 `observe_change_set` records what the run noticed on the way, and `complete_change_set` ends it:
 outcome `Completed` with the digest as `summary`, or `Failed` with the `reason`. `list_change_sets`
 reads the runs newest first, narrowed by project, routine or status, and `get_change_set` reads one
 whole: its events and the codes of what it wrote. A run a routine fired that nobody ends is ended by
-the server as failed after two hours without activity. Cancelling a run is a person's act on the
+the server as failed after 110 minutes without activity. Cancelling a run is a person's act on the
 runs screen; no tool offers it.
 
-`list_routines` and `get_routine` read a project's routines. There is no tool that creates, edits,
-switches on, switches off or deletes a routine, and that is the rule, not a gap: only a person
-changes a routine, and the service refuses every routine change to an agent, so a tool for it could
-only ever be refused. Send the person to the project's Routines tab for any change to a routine.
-Neither this server nor Fuseki fires a routine; the scheduler on the person's machine does.
+`list_routines` and `get_routine` read a project's routines, with when each is next due, which computer
+runs it and what came of it last. `enable_routine` and `disable_routine` switch one, on the person's word
+and never from inside a run. No tool creates, edits or deletes a routine: what one says and when it runs
+is a person's to write, on the project's Routines tab.
+Fuseki works out when a routine is due and which computer runs it. Workbench or the plugin on that
+computer starts it.
 
 ## The five tools that take a version
 

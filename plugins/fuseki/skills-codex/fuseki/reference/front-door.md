@@ -117,10 +117,11 @@ Work and keep it in shape
 17. Search the work                   — $fuseki-search
 18. Type the links                    — $fuseki-linker
 19. Distil the insights               — $fuseki-distiller
-20. Routines: switch on, run now      — $fuseki-routines
-21. Set up GitHub                     — $fuseki
-22. Set up browser testing            — $fuseki
-23. Update the plugin                 — $fuseki-update
+20. Run a routine now                 — $fuseki-run-routine
+21. Routines: switch on, reschedule   — $fuseki-routines
+22. Set up GitHub                     — $fuseki
+23. Set up browser testing            — $fuseki
+24. Update the plugin                 — $fuseki-update
 Or just say what you want read or written in Fuseki.
 ```
 

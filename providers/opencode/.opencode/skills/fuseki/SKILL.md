@@ -24,7 +24,8 @@ the command, or as the answer to the menu — the task skips steps 8 and 9 and g
 steps 1 to 4 have run: reading or writing a project's work goes to `fuseki-work`, finding what a
 project holds or what relates to an item goes to `fuseki-search`, typing the links goes to
 `fuseki-linker`, distilling the insights goes to `fuseki-distiller`, switching a routine on or off or
-running one — "run the Weekly distiller now" included — goes to `fuseki-routines`, planning the product vision, an epic, a feature or a story
+rescheduling one goes to `fuseki-routines`, running one now — "run the Weekly distiller on FUS" — goes to
+`fuseki-run-routine`, planning the product vision, an epic, a feature or a story
 goes to `fuseki-plan-product-vision`, `fuseki-plan-epic`, `fuseki-plan-feature` or `fuseki-plan-story`,
 mocking the screens of a story or a feature goes to `fuseki-create-mocks`,
 architecting a story's technical solution goes to `fuseki-architect-technical-solution`,
@@ -249,7 +250,7 @@ something away.
 | Conversation and links | `list_comments`, `add_comment`, `list_work_item_links`, `link_work_items`, `unlink_work_items`, `list_untyped_links`, `type_link` |
 | Finding related work | `get_similar_work_items`, `get_neighbours`, `get_dependencies`, `run_analytical_query` |
 | Runs and taking them back | `list_change_sets`, `get_change_set`, `start_change_set`, `observe_change_set`, `complete_change_set`, `revert_change_set` |
-| Routines | `list_routines`, `get_routine` |
+| Routines | `list_routines`, `get_routine`, `enable_routine`, `disable_routine` |
 | Skill definitions and what was learned | `list_skill_definitions`, `get_skill_definition`, `list_insights`, `get_insight`, `record_skill_definition_insight`, `supersede_insight`, `contradict_insight` |
 
 **There is no tool named after a kind of work item.** Fuseki has no Epic, Feature, Story or Task

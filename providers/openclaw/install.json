@@ -22,6 +22,7 @@
     ".agents/skills/fuseki-plan-product-vision",
     ".agents/skills/fuseki-plan-story",
     ".agents/skills/fuseki-routines",
+    ".agents/skills/fuseki-run-routine",
     ".agents/skills/fuseki-search",
     ".agents/skills/fuseki-update",
     ".agents/skills/fuseki-work"
