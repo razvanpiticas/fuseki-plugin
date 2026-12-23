@@ -1,6 +1,6 @@
 {
   "name": "fuseki",
-  "version": "0.7.0+1e8dbb62ca43",
+  "version": "0.7.0+a758b859b0d3",
   "description": "Installs the Fuseki skill and MCP server into a project, for harnesses with no plugin system.",
   "type": "module",
   "engines": {

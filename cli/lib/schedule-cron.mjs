@@ -1,3 +1,4 @@
+import { isUtf8 } from "node:buffer"
 import { execFileSync } from "node:child_process"
 
 /**
@@ -56,19 +57,25 @@ const ESCAPED_PERCENT = "\\%"
  * "empty" can be told apart from every other failure without running `crontab` in the suite.
  *
  * <p>Only the empty case answers `""`. Any other failure is thrown: `add` writes back what it read
- * plus one line, so a failed read taken for an empty crontab would wipe the person's own lines.</p>
+ * plus one line, so a failed read taken for an empty crontab would wipe the person's own lines.
+ * A line that is not UTF-8 is such a failure: it would be written back as something else.</p>
  *
  * @param {function} exec `execFileSync`, or a stand-in for it
  * @returns {function(): string} the crontab's contents
  */
 export const readCrontabWith = (exec) => () => {
+  let contents
   try {
-    return exec("crontab", ["-l"], { encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] })
+    contents = exec("crontab", ["-l"], { stdio: ["pipe", "pipe", "pipe"] })
   } catch (error) {
     if (error.status === NO_CRONTAB_STATUS && NO_CRONTAB_PATTERN.test(String(error.stderr))) return ""
 
     throw new Error(`crontab -l failed, so nothing was written: ${error.message}`)
   }
+
+  if (!isUtf8(contents)) throw new Error("The crontab holds a line that is not UTF-8, so nothing was written: writing it back would damage that line. Save the crontab as UTF-8 and run this again.")
+
+  return contents.toString("utf8")
 }
 
 /** The crontab as the operating system holds it: read it whole, write it whole. */

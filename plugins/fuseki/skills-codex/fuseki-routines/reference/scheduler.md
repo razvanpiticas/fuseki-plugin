@@ -43,7 +43,7 @@ The command per harness, started on the firing prompt, the program by its full p
 | Harness | Command the entry runs |
 | --- | --- |
 | Claude Code | `claude -p "<prompt>" --permission-mode auto --permission-prompts none` |
-| Codex | `codex exec "<prompt>" --sandbox workspace-write -c sandbox_workspace_write.network_access=true` |
+| Codex | `codex exec "<prompt>" --skip-git-repo-check --sandbox workspace-write -c sandbox_workspace_write.network_access=true` (on Windows also `-c windows.sandbox=unelevated`) |
 
 The firing prompt, always exactly:
 

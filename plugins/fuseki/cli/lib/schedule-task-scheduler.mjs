@@ -60,6 +60,12 @@ const COMMAND_PROMPT = "cmd /c"
 const DIRECTORY_CHANGE = "cd /d"
 
 /**
+ * Makes `cmd` read the rest of the script as the UTF-8 it is written in. It would read it in the computer's own code
+ * page, and find no directory and no harness under an account folder such as `Ștefan`.
+ */
+const READ_AS_UTF8 = "chcp 65001 >nul"
+
+/**
  * What ends the script when the directory change fails, so a moved or deleted project never starts
  * the harness unattended in Task Scheduler's own working directory. Cron stops the same way, on `&&`.
  */
@@ -260,6 +266,7 @@ const pathOfScript = (routineId, files) => join(files.directory(), `${routineId}
 const buildScript = (routineId, projectDirectory, command) =>
   [
     "@echo off",
+    READ_AS_UTF8,
     `rem Written by fuseki schedule for routine ${routineId}.`,
     `rem Remove it with: fuseki schedule remove --routine ${routineId}`,
     `${DIRECTORY_CHANGE} ${COMMAND_PROMPT_QUOTE}${escapePercent(projectDirectory)}${COMMAND_PROMPT_QUOTE} ${STOP_WHEN_DIRECTORY_IS_MISSING}`,
