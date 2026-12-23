@@ -2,7 +2,7 @@
 name: "fuseki-routines"
 description: "Routines: switch on, reschedule. The routines of a Fuseki project — what it has scheduled, which computer runs each and what came of it last, switching a routine on or off in both places it lives (the project and this machine's scheduler), rescheduling, editing or adding one. Use when the person asks what runs on its own, wants the Weekly linker or the Weekly distiller switched on or off, or wants a routine rescheduled, edited or added. Running one now (\"run the Weekly distiller now\") is fuseki-run-routine."
 argument-hint: "[switch on | switch off | reschedule | edit | new] [routine name]"
-allowed-tools: "Bash(node \"${CLAUDE_PLUGIN_ROOT}/cli/bin/fuseki.mjs\" *), Bash(pwd *), mcp__plugin_fuseki_fuseki__list_routines, mcp__plugin_fuseki_fuseki__get_routine, mcp__plugin_fuseki_fuseki__enable_routine, mcp__plugin_fuseki_fuseki__disable_routine, mcp__plugin_fuseki_fuseki__get_project, mcp__plugin_fuseki_fuseki__list_projects, mcp__plugin_fuseki_fuseki__list_portfolios"
+allowed-tools: "Bash(node \"${CLAUDE_PLUGIN_ROOT}/cli/bin/fuseki.mjs\" *), PowerShell(node \"${CLAUDE_PLUGIN_ROOT}/cli/bin/fuseki.mjs\" *), Bash(pwd *), mcp__plugin_fuseki_fuseki__list_routines, mcp__plugin_fuseki_fuseki__get_routine, mcp__plugin_fuseki_fuseki__enable_routine, mcp__plugin_fuseki_fuseki__disable_routine, mcp__plugin_fuseki_fuseki__get_project, mcp__plugin_fuseki_fuseki__list_projects, mcp__plugin_fuseki_fuseki__list_portfolios"
 ---
 
 # Fuseki routines
