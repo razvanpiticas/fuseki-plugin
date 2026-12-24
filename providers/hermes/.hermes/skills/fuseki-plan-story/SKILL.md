@@ -90,8 +90,11 @@ skill's rules: names in, identifiers out, a version for every edit.
      `update_work_item` carrying `changeSetId`; then spin the agent up again. Each blocked answer is a new question, never
      a retry.
    - Then read the story back with `get_work_item`. A Relevant Wiki section still the placeholder, or
-     an empty technical solution, sends that agent again, once. Still missing after that: say which,
-     move nothing in step 7, and report it.
+     an empty technical solution, or one the definition's read-back sends back (it leans on the
+     pipeline or on production, lets a push run unrelated tests, or plans a push the definition does
+     not allow), sends that agent again,
+     once, told what is wrong. Still wrong after that: say which, move nothing in step 7, and report it.
+     How many pushes a story takes is the definition's to decide: never a question to the person.
 6. **Type the links.** Load the `fuseki-linker` skill and follow it, with the project's key and
    the change set's id, before completing the change set; keep the lines it hands back for the report.
    Its calls are its own: this skill never calls `list_untyped_links` or `type_link` itself, even when
@@ -109,8 +112,8 @@ skill's rules: names in, identifiers out, a version for every edit.
 9. **End the run.** **The insight question comes first**, before `complete_change_set` and inside this change set. Read back what you wrote and what the person answered. Something blocked you when an answer the definition asks for is one the person said they did not know or could not give, when you wrote a default, a guess or a placeholder in its place, or when your report will list it as still open. "Work with what you have", "write it now" and "go ahead" are not that answer: what they leave open still blocked you. When something did, say what, ask whether to record an insight, and stop there with the change set running; after the person answers, record the insight on a yes, then complete it. A yes or a no the person already gave in this session is that answer, so do not ask again. When nothing did, complete it. A report never says nothing blocked you beside an answer it lists as open. Completing it is
    `complete_change_set` with outcome `Completed` and a summary naming the story by code.
 10. **Report** by reference code what the tools answered: the story and the fields written, the links
-    drawn, whether both agents finished, the state it moved to, how continuous integration is checked
-    and why, the linker's lines, and the definition's level and version.
+    drawn, whether both agents finished, how many pushes the technical solution plans and the reason for
+    each after the first, the state it moved to, how continuous integration is checked and why, the linker's lines, and the definition's level and version.
 
 ## Browser checks
 
@@ -136,7 +139,7 @@ are not asked:
 1. **Is there no continuous integration?** `cicd.provider` is `none` or empty. The line reads
    "No continuous integration is set up, so the story's commit is built by hand, and every test it can
    break passes." Why: "this repository has no continuous integration". The goal execution prompt then
-   leaves out its sentence about the pipeline.
+   leaves out its bullet about a pipeline that fails.
 2. **Is it not GitHub Actions?** `cicd.provider` is anything but `github-actions`. The line reads
    "Continuous integration passes for the story's commit on <provider>, checked by hand.",
    the provider being the one whose file `cicd.workflows` names (`.gitlab-ci.yml`,
@@ -148,8 +151,8 @@ are not asked:
    the first that holds: "this repository has no git", "you declined gh", "gh is not installed here",
    "gh is not signed in".
 4. **Otherwise**, and only then — `github-actions`, git, and `gh` installed, signed in and not
-   declined — the goal execution prompt's commit bullet reads "Commit and push to main to trigger the
-   CI/CD. Use `gh` to confirm every workflow run for the commit passes.", followed by the commands
+   declined — the goal execution prompt's commit bullet reads "Once everything above has passed here,
+   push to main. Use `gh` to confirm every workflow run for the commit passes.", followed by the commands
    that prove it, and the definition of done's item reads "Pushed to main; every pipeline run passes,
    checked with `gh`.":
 

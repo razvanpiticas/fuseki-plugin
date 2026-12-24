@@ -2,7 +2,7 @@
 name: "fuseki-plan-feature"
 description: "Plan a feature in a Fuseki project and break it into stories, by the method the server holds as the skill definition plan-feature — the feature and its stories written as work items in one change set, acceptance criteria, estimate and priority in the cards' own fields, the feature's acceptance criteria for a screen written as playwright-cli browser checks, links typed before the change set completes, the feature recorded in .fuseki/state.json. Use when the person asks to plan, specify or break down a feature, to split a feature into stories, or picks \"Plan a feature\" from the Fuseki menu."
 argument-hint: "[project key] [the feature's reference code, or its subject and the epic it belongs to]"
-allowed-tools: "Bash(node \"${CLAUDE_PLUGIN_ROOT}/cli/bin/fuseki.mjs\" *), PowerShell(node \"${CLAUDE_PLUGIN_ROOT}/cli/bin/fuseki.mjs\" *), Bash(date *), Bash(playwright-cli *), Read, Glob, Grep, mcp__plugin_fuseki_fuseki__get_skill_definition, mcp__plugin_fuseki_fuseki__list_insights, mcp__plugin_fuseki_fuseki__get_insight, mcp__plugin_fuseki_fuseki__get_project_vocabulary, mcp__plugin_fuseki_fuseki__get_product_vision, mcp__plugin_fuseki_fuseki__get_backlog, mcp__plugin_fuseki_fuseki__list_work_items, mcp__plugin_fuseki_fuseki__lookup_work_items, mcp__plugin_fuseki_fuseki__search_work_items, mcp__plugin_fuseki_fuseki__get_work_item, mcp__plugin_fuseki_fuseki__list_work_item_links, mcp__plugin_fuseki_fuseki__create_work_item, mcp__plugin_fuseki_fuseki__create_work_items, mcp__plugin_fuseki_fuseki__update_work_item, mcp__plugin_fuseki_fuseki__start_change_set, mcp__plugin_fuseki_fuseki__observe_change_set, mcp__plugin_fuseki_fuseki__complete_change_set, mcp__plugin_fuseki_fuseki__record_skill_definition_insight, mcp__plugin_fuseki_fuseki__get_project, mcp__plugin_fuseki_fuseki__list_projects, mcp__plugin_fuseki_fuseki__list_portfolios, mcp__plugin_fuseki_fuseki__server_info"
+allowed-tools: "Bash(node \"${CLAUDE_PLUGIN_ROOT}/cli/bin/fuseki.mjs\" *), PowerShell(node \"${CLAUDE_PLUGIN_ROOT}/cli/bin/fuseki.mjs\" *), Bash(date *), Bash(playwright-cli *), Read, Glob, Grep, mcp__plugin_fuseki_fuseki__get_skill_definition, mcp__plugin_fuseki_fuseki__list_insights, mcp__plugin_fuseki_fuseki__get_insight, mcp__plugin_fuseki_fuseki__get_project_vocabulary, mcp__plugin_fuseki_fuseki__get_product_vision, mcp__plugin_fuseki_fuseki__get_backlog, mcp__plugin_fuseki_fuseki__list_work_items, mcp__plugin_fuseki_fuseki__run_analytical_query, mcp__plugin_fuseki_fuseki__lookup_work_items, mcp__plugin_fuseki_fuseki__search_work_items, mcp__plugin_fuseki_fuseki__get_work_item, mcp__plugin_fuseki_fuseki__list_work_item_links, mcp__plugin_fuseki_fuseki__create_work_item, mcp__plugin_fuseki_fuseki__create_work_items, mcp__plugin_fuseki_fuseki__update_work_item, mcp__plugin_fuseki_fuseki__start_change_set, mcp__plugin_fuseki_fuseki__observe_change_set, mcp__plugin_fuseki_fuseki__complete_change_set, mcp__plugin_fuseki_fuseki__record_skill_definition_insight, mcp__plugin_fuseki_fuseki__get_project, mcp__plugin_fuseki_fuseki__list_projects, mcp__plugin_fuseki_fuseki__list_portfolios, mcp__plugin_fuseki_fuseki__server_info"
 ---
 
 # Plan a feature
@@ -38,8 +38,18 @@ skill's rules: names in, identifiers out, a version for every edit.
    for `wiki.systemWide.architecture`, `wiki.systemWide.decisions` and `wiki.systemWide.otherDocs`,
    and, for each subsystem the feature touches, `wiki.subsystems.<name>.architecture` and its
    `decisions` — never the rest of the wiki; the code of those subsystems is read as the definition
-   says. The estimate is in the project's own scale, which `get_project` answers. Nothing is written
-   until the person approved the feature, its acceptance criteria, its estimate and priority, and its
+   says. The estimate is in hours. How long finished stories ran is one
+   `run_analytical_query`; never list them whole for it, because their texts are long:
+
+   ```sql
+   SELECT * FROM GRAPH_TABLE (fuseki_project_graph MATCH
+     (w IS work_item WHERE w.project_id = '<projectId from get_project>' AND w.started_at_utc IS NOT NULL
+       AND w.completed_at_utc IS NOT NULL AND w.deleted_at_utc IS NULL)
+     COLUMNS (w.reference_code AS code, w.title AS title, w.started_at_utc AS started, w.completed_at_utc AS completed))
+   ORDER BY completed DESC LIMIT 50
+   ```
+
+   Nothing is written until the person approved the feature, its acceptance criteria, its estimate and priority, and its
    stories.
 4. **Write, in one change set.** `start_change_set` with the project's key and the summary
    "Plan a feature: <the feature's title>, <moment> UTC" (the moment from `date -u "+%Y-%m-%d %H:%M:%S"` taken then, so a second run opens its own change set). The feature carries `descriptionMarkdown`,

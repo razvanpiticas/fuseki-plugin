@@ -33,8 +33,18 @@ skill's rules: names in, identifiers out, a version for every edit.
    `wiki.systemWide.architecture`, `wiki.systemWide.decisions` and `wiki.systemWide.otherDocs`, and,
    for each subsystem the epic touches, `wiki.subsystems.<name>.architecture` and its `decisions` —
    never the rest of the wiki. Research outside the repository, when the definition calls for it, is
-   `WebSearch` and `WebFetch`. The estimate is in the project's own scale, which `get_project`
-   answers. Nothing is written until the person approved the epic, its acceptance criteria, its
+   `WebSearch` and `WebFetch`. The estimate is in hours. How long finished stories ran is one
+   `run_analytical_query`; never list them whole for it, because their texts are long:
+
+   ```sql
+   SELECT * FROM GRAPH_TABLE (fuseki_project_graph MATCH
+     (w IS work_item WHERE w.project_id = '<projectId from get_project>' AND w.started_at_utc IS NOT NULL
+       AND w.completed_at_utc IS NOT NULL AND w.deleted_at_utc IS NULL)
+     COLUMNS (w.reference_code AS code, w.title AS title, w.started_at_utc AS started, w.completed_at_utc AS completed))
+   ORDER BY completed DESC LIMIT 50
+   ```
+
+   Nothing is written until the person approved the epic, its acceptance criteria, its
    estimate and priority, and its features.
 3. **Write, in one change set.** `start_change_set` with the project's key and the summary
    "Plan an epic: <the epic's title>, <moment> UTC" (the moment from `date -u "+%Y-%m-%d %H:%M:%S"` taken then, so a second run opens its own change set). Then `create_work_item` for the epic (`itemTypeName` the Epic

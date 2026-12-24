@@ -59,8 +59,8 @@ skill's rules: names in, identifiers out, a version for every edit.
    `Completed` and a summary naming the story by code. A refusal from `update_work_item` wrote nothing:
    complete the change set with outcome `Failed` and the refusal's sentence as the reason.
 7. **Report** the person's run by reference code: the story, that its technical-solution field was
-   written (or what blocked it), how many refactorings, replacements and build steps it holds, and the
-   definition's level and version.
+   written (or what blocked it), how many refactorings, replacements, build steps and pushes it holds,
+   and the definition's level and version.
 
 This skill writes nothing in `.fuseki/state.json`: it reads `docsRoot` and `codingStandards`, which
 other skills own.
