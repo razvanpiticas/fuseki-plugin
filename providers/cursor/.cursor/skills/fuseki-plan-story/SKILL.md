@@ -91,10 +91,10 @@ skill's rules: names in, identifiers out, a version for every edit.
      a retry.
    - Then read the story back with `get_work_item`. A Relevant Wiki section still the placeholder, or
      an empty technical solution, or one the definition's read-back sends back (it leans on the
-     pipeline or on production, lets a push run unrelated tests, or plans a push the definition does
-     not allow), sends that agent again,
+     pipeline or on production, lets a push run unrelated tests, or plans more pushes than the story
+     needs), sends that agent again,
      once, told what is wrong. Still wrong after that: say which, move nothing in step 7, and report it.
-     How many pushes a story takes is the definition's to decide: never a question to the person.
+     How many pushes a story takes follows from what it needs: never a question to the person.
 6. **Type the links.** Load the `fuseki-linker` skill and follow it, with the project's key and
    the change set's id, before completing the change set; keep the lines it hands back for the report.
    Its calls are its own: this skill never calls `list_untyped_links` or `type_link` itself, even when
@@ -112,7 +112,7 @@ skill's rules: names in, identifiers out, a version for every edit.
 9. **End the run.** **The insight question comes first**, before `complete_change_set` and inside this change set. Read back what you wrote and what the person answered. Something blocked you when an answer the definition asks for is one the person said they did not know or could not give, when you wrote a default, a guess or a placeholder in its place, or when your report will list it as still open. "Work with what you have", "write it now" and "go ahead" are not that answer: what they leave open still blocked you. When something did, say what, ask whether to record an insight, and stop there with the change set running; after the person answers, record the insight on a yes, then complete it. A yes or a no the person already gave in this session is that answer, so do not ask again. When nothing did, complete it. A report never says nothing blocked you beside an answer it lists as open. Completing it is
    `complete_change_set` with outcome `Completed` and a summary naming the story by code.
 10. **Report** by reference code what the tools answered: the story and the fields written, the links
-    drawn, whether both agents finished, how many pushes the technical solution plans and the reason for
+    drawn, whether both agents finished, how many pushes the technical solution plans and what needs
     each after the first, the state it moved to, how continuous integration is checked and why, the linker's lines, and the definition's level and version.
 
 ## Browser checks
